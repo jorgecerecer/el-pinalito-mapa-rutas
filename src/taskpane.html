@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mapa de rutas</title>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIINfQ3ynhZwocTbaQbMZr0l2l3yZ+gCwN8="
+      crossorigin="anonymous"
+    >
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main id="app">
+      <header>
+        <p class="eyebrow">El Pinalito</p>
+        <h1 id="route-title">Mapa de rutas</h1>
+        <p id="status" role="status">Abre un libro de rutas para comenzar</p>
+      </header>
+      <section class="toolbar" aria-label="Acciones del mapa">
+        <button id="refresh" type="button">Actualizar mapa</button>
+        <button id="fit" type="button" disabled>Centrar ruta</button>
+      </section>
+      <section id="summary" aria-live="polite"></section>
+      <section id="map" aria-label="Mapa interactivo"></section>
+    </main>
+
+    <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin="anonymous"
+    ></script>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
