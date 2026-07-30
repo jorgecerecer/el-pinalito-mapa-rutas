@@ -1,7 +1,8 @@
-const TILE_URL = "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png";
+const TILE_URL = "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png";
 const TILE_OPTIONS = {
-  attribution: "&copy; OpenStreetMap contributors",
-  maxZoom: 19
+  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
+  maxZoom: 20,
+  subdomains: "abcd"
 };
 
 const ROAD_STYLE = { color: "#1769aa", weight: 5, opacity: 0.85 };
@@ -55,20 +56,29 @@ export function createMapView({ L, element }) {
   const routeLayers = L.layerGroup().addTo(map);
   let routePoints = [];
   let tileErrorNotice;
+  let tileErrorCount = 0;
 
   const tiles = L.tileLayer(TILE_URL, TILE_OPTIONS).addTo(map);
   tiles.on("tileerror", () => {
-    if (tileErrorNotice || !element?.appendChild) return;
+    tileErrorCount += 1;
+    if (tileErrorCount < 3 || tileErrorNotice || !element?.appendChild) return;
     const ownerDocument = element.ownerDocument ?? (typeof document === "undefined" ? null : document);
     if (!ownerDocument?.createElement) return;
     tileErrorNotice = ownerDocument.createElement("div");
     tileErrorNotice.className = "route-map-tile-error";
     tileErrorNotice.setAttribute("role", "status");
-    tileErrorNotice.textContent = "No se pudo cargar OpenStreetMap.";
+    tileErrorNotice.textContent = "No se pudo cargar el mapa base.";
     if (tileErrorNotice.style) {
       tileErrorNotice.style.cssText = "position:absolute;z-index:1000;left:0.75rem;right:0.75rem;bottom:0.75rem;padding:0.5rem;background:#fff;color:#7f1d1d;border:1px solid #b91c1c;border-radius:0.25rem";
     }
     element.appendChild(tileErrorNotice);
+  });
+  tiles.on("tileload", () => {
+    tileErrorCount = 0;
+    if (!tileErrorNotice) return;
+    if (tileErrorNotice.parentNode?.removeChild) tileErrorNotice.parentNode.removeChild(tileErrorNotice);
+    else element?.removeChild?.(tileErrorNotice);
+    tileErrorNotice = undefined;
   });
 
   function renderRoute(model, routeResult) {
