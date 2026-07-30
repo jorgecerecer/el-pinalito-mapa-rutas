@@ -1,4 +1,4 @@
-import { extractRouteModel } from "./route-model.js";
+import { extractRouteModel } from "./route-model.js?v=20260730-1";
 
 export async function readRouteFromWorkbook(excelNamespace = Excel) {
   return excelNamespace.run(async (context) => {

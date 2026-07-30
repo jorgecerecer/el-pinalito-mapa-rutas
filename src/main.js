@@ -1,7 +1,7 @@
-import { readRouteFromWorkbook } from "./workbook-reader.js";
-import { fetchRoadRoute } from "./route-service.js";
-import { createMapView } from "./map-view.js";
-import { createUiState } from "./ui-state.js";
+import { readRouteFromWorkbook } from "./workbook-reader.js?v=20260730-1";
+import { fetchRoadRoute } from "./route-service.js?v=20260730-1";
+import { createMapView } from "./map-view.js?v=20260730-1";
+import { createUiState } from "./ui-state.js?v=20260730-1";
 
 export function createRouteMapController({ readRoute, fetchRoute, mapView, ui }) {
   async function refreshMap() {
