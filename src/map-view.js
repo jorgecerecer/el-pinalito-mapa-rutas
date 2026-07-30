@@ -32,6 +32,26 @@ function clientIcon(L, order) {
 
 export function createMapView({ L, element }) {
   const map = L.map(element);
+  const ownerWindow = element?.ownerDocument?.defaultView;
+  const ResizeObserverClass = ownerWindow?.ResizeObserver;
+  const requestFrame = ownerWindow?.requestAnimationFrame?.bind(ownerWindow);
+
+  if (typeof ResizeObserverClass === "function" && typeof requestFrame === "function") {
+    let updateScheduled = false;
+    const resizeObserver = new ResizeObserverClass((entries) => {
+      const entry = entries.find(({ target }) => target === element);
+      if (!(entry?.contentRect?.width > 0 && entry.contentRect.height > 0) || updateScheduled) return;
+
+      const invalidateMapSize = () => {
+        updateScheduled = false;
+        map.invalidateSize({ animate: false, debounceMoveend: true });
+      };
+      updateScheduled = true;
+      requestFrame(invalidateMapSize);
+    });
+    resizeObserver.observe(element);
+  }
+
   const routeLayers = L.layerGroup().addTo(map);
   let routePoints = [];
   let tileErrorNotice;
